@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi celular · El Sabelotodo del Fútbol</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10203a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pad" data-view="join">
+<header><p id="who">El Sabelotodo</p><p id="score"></p></header>
+<main id="main">
+  <form id="join"><h1>Entra a la cancha</h1><label for="nick">Tu nombre</label><input id="nick" maxlength="12" autocomplete="nickname" required><fieldset class="teams"><legend>Elige tu selección</legend><div id="teams"></div></fieldset><button class="go" type="submit">Entrar</button></form>
+  <section id="msg" hidden><h2></h2><p></p><button id="begin" class="go" type="button" hidden>Empezar partido</button></section>
+  <section id="ask" hidden><h2></h2><div id="opts"></div></section>
+  <section id="shoot" hidden><h2>Te toca patear</h2><p>Arrastra hacia arriba para apuntar. Suelta para patear.</p><svg id="ball" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#10203a" stroke-width="5"/><path fill="#10203a" d="M50 32l17 12.500-6.500 20h-21L33 44.500zM50 4l14 9-14 10-14-10zM95 42l-4 17-13-10 5-16zM5 42l4 17 13-10-5-16zM78 87l-17 6 4-16h15zM22 87l17 6-4-16H20z"/></svg></section>
+</main>
+<footer><p id="link" role="status"></p></footer>
+<script src="vendor/peerjs.min.js"></script>
+<script type="module" src="js/control.js"></script>
+</body>
+</html>

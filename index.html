@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Sabelotodo del Fútbol</title>
+<meta name="description" content="Responde la pregunta, engaña al arquero y patea. Siete penaltis para demostrar cuánto sabes de fútbol.">
+<meta name="theme-color" content="#ffd400">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bowlby.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="screen" data-phase="lobby">
+<main id="stage">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <header id="hud"><div id="board"></div><button id="mute" type="button" aria-pressed="false">Silenciar</button></header>
+
+  <section id="lobby">
+    <div class="lead">
+      <h1>El Sabelotodo del Fútbol</h1>
+      <p>Siete preguntas, siete penaltis. Si aciertas, engañas al arquero. Si fallas, te lee el tiro.</p>
+      <fieldset class="teams"><legend>Elige tu selección</legend><div id="teams"></div></fieldset>
+      <button id="play" class="go" type="button">Jugar</button>
+      <button id="ranking" class="link" type="button">Ver puntajes</button>
+    </div>
+    <div class="qr" id="qrbox">
+      <div id="qr" role="img" aria-label="Código QR para jugar con el celular"></div>
+      <p id="net" role="status">Abriendo la sala…</p>
+      <ul id="joined"></ul>
+    </div>
+  </section>
+
+  <section id="quiz" aria-live="polite" hidden>
+    <div class="clock"><i id="bar"></i></div>
+    <h2 id="q"></h2>
+    <div id="opts"></div>
+    <p id="fact"></p>
+  </section>
+
+  <p id="hint" role="status" hidden></p>
+  <div id="shout" role="status" hidden><strong></strong><span></span></div>
+
+  <section id="final" hidden>
+    <h2 id="ftitle"></h2>
+    <p id="fsub"></p>
+    <form id="fname"><label for="name">Tu nombre para la tabla</label><div><input id="name" maxlength="12" autocomplete="nickname" required><button type="submit">Guardar</button></div></form>
+    <ol id="table"></ol>
+    <div class="row"><button id="again" class="go" type="button">Revancha</button><button id="share" class="link" type="button">Compartir puntaje</button></div>
+  </section>
+</main>
+<noscript>El juego necesita JavaScript activado.</noscript>
+<script src="vendor/peerjs.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="js/screen.js"></script>
+</body>
+</html>
